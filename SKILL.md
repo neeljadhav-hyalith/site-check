@@ -61,6 +61,8 @@ Open each changed page in a real browser, not a fetch tool. Fetch tools strip sc
 4. **Phone width:** resize to 390 pixels. No sideways scroll, the menu usable.
 5. **Console:** no errors.
 6. **Platform rewrites:** some hosts rewrite your HTML on the way out. Example: email obfuscation turns `mailto:` links into a path that crawlers cannot open. If a live page differs from the file on disk, look at the host's settings before the file.
+7. **Text without JavaScript:** fetch the raw HTML of each changed page, for example with `curl`, and confirm the main text is already in it. Google can run JavaScript, but not every crawler can, so text that a script adds later may never reach an AI assistant. Fix: have the server or the build put the text in the HTML.
+8. **Crawlers and the firewall:** a page that opens for you, or for a test that borrows a crawler's name, does not prove the real crawler gets in. Open the host's firewall or bot log, look for Googlebot and OAI-SearchBot (the crawler behind ChatGPT search), and read whether they were allowed or blocked. Confirm they are real by matching the IP address to the ranges Google and OpenAI publish. No log access means UNKNOWN in the report, never a pass.
 
 ## Step 3. Indexing, 2 days later
 
@@ -72,7 +74,7 @@ Open each changed page in a real browser, not a fetch tool. Fetch tools strip sc
 
 | Fix first | Fix soon | Cosmetic |
 |---|---|---|
-| noindex, missing analytics, dead forms, canonical or sitemap mismatch, a page nobody links to | titles and descriptions, image sizes, a missing `llms.txt` | 1 stray redirect, favicon, a description 5 characters long |
+| noindex, missing analytics, dead forms, canonical or sitemap mismatch, a page nobody links to, a search crawler blocked by the firewall, main text missing from the raw HTML | titles and descriptions, image sizes, a missing `llms.txt` | 1 stray redirect, favicon, a description 5 characters long |
 
 **Know when to stop.** 0 FAILs and a short list of WARNs you understand is done. Say so.
 
